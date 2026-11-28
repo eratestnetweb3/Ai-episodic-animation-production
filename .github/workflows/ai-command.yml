@@ -1,0 +1,83 @@
+name: AI command dispatcher
+
+
+
+on:
+
+  repository_dispatch:
+  
+    types: [ai-command]
+    
+
+
+permissions:
+
+  contents: read
+  
+
+
+jobs:
+
+  dispatch:
+  
+    runs-on: ubuntu-latest
+    
+    timeout-minutes: 10
+    
+    steps:
+    
+      - uses: actions/checkout@v4
+      
+      - uses: actions/setup-python@v5
+      
+        with:
+        
+          python-version: '3.12'
+          
+      - run: pip install --disable-pip-version-check httpx
+      
+      - name: Dispatch to isolated worker
+      
+        env:
+        
+          EVENT_JSON: ${{ toJson(github.event.client_payload) }}
+          
+          MUSE_STORYBOARD_WORKER_URL: ${{ secrets.MUSE_STORYBOARD_WORKER_URL }}
+          
+          MUSE_CHARACTER_WORKER_URL: ${{ secrets.MUSE_CHARACTER_WORKER_URL }}
+          
+          MUSE_BACKGROUND_WORKER_URL: ${{ secrets.MUSE_BACKGROUND_WORKER_URL }}
+          
+          MUSE_AUDIO_WORKER_URL: ${{ secrets.MUSE_AUDIO_WORKER_URL }}
+          
+          MUSE_PRODUKSI_WORKER_URL: ${{ secrets.MUSE_PRODUKSI_WORKER_URL }}
+          
+          MUSE_QC_WORKER_URL: ${{ secrets.MUSE_QC_WORKER_URL }}
+          
+          WORKER_SHARED_SECRET: ${{ secrets.WORKER_SHARED_SECRET }}
+          
+        run: python scripts/dispatch_worker.py
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
