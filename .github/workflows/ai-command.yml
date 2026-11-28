@@ -8,6 +8,8 @@ on:
   
     types: [ai-command]
     
+  workflow_dispatch:
+  
 
 
 permissions:
@@ -56,8 +58,9 @@ jobs:
           
           WORKER_SHARED_SECRET: ${{ secrets.WORKER_SHARED_SECRET }}
           
-        run: python scripts/dispatch_worker.py
+        run: python dispatch_worker.py
         
+
 
 
 
